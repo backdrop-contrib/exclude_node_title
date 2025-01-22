@@ -102,6 +102,10 @@ function exclude_node_title_preprocess_node(&$vars) {
   }
 }
 
+function exclude_node_title_block_view_alter(&$data, $block) {
+  //this hook could be used to get rid of node titles with the new layout system where page title is a block
+}
+
 /**
  * Remove the title from the variables array.
  */
@@ -113,11 +117,6 @@ function _exclude_node_title_preprocess(&$vars, $node, $view_mode) {
     }
     else {
       $vars['title'] = '';
-    }
-    if ($view_mode == 'nodeform') {
-      // Prevent access to the title field on nodeform view mode.
-      // @TODO Fix "Cannot access offset of type string on string" error.
-      // $vars['page']['content']['system_main']['title']['#access'] = FALSE;
     }
   }
 }
